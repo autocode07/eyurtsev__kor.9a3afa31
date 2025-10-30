@@ -63,7 +63,7 @@ class BulletPointDescriptor(TypeDescriptor[Iterable[str]]):
         return "\n".join(code_lines)
 
 
-class TypeScriptDescriptor(TypeDescriptor[Iterable[str]]):
+class TypeScriptDescriptor():
     """Generate a typescript style schema description."""
 
     def visit_default(self, node: "AbstractSchemaNode", **kwargs: Any) -> List[str]:
