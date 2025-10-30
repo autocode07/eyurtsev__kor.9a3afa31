@@ -73,17 +73,6 @@ class TypeScriptDescriptor(TypeDescriptor[Iterable[str]]):
 
         if isinstance(node, Selection):
             finalized_type = " | ".join('"' + s.id + '"' for s in node.options)
-        elif isinstance(node, Text):
-            finalized_type = "string"
-        elif isinstance(node, Number):
-            finalized_type = "number"
-        elif isinstance(node, Bool):
-            finalized_type = "boolean"
-        else:
-            raise NotImplementedError()
-
-        if node.many:
-            finalized_type = "Array<" + finalized_type + ">"
 
         return [f"{space}{node.id}: {finalized_type} // {node.description}"]
 
