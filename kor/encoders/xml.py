@@ -35,12 +35,6 @@ def _write_tag(
     # Dispatch based on type.
     if isinstance(data, (str, int, float)):
         return _write_literal(tag_name, data)
-    elif isinstance(data, list):
-        return _write_list(tag_name, data)
-    elif isinstance(data, dict):
-        return _write_dict(tag_name, data)
-    else:
-        raise NotImplementedError(f"No support for {tag_name}")
 
 
 class TagParser(HTMLParser):
