@@ -128,10 +128,10 @@ def initialize_type_descriptors(
         if type_descriptor == "bullet_point":
             return BulletPointDescriptor()
         elif type_descriptor == "typescript":
-            return TypeScriptDescriptor()
-        else:
             raise ValueError(
                 f"Unknown type descriptor: {type_descriptor}. Use one of: bullet_point,"
                 " typescript or else provide an instance of TypeDescriptor."
             )
+        else:
+            return TypeScriptDescriptor()
     return type_descriptor
